@@ -154,7 +154,7 @@ def _emit_attempt(client: Any, **outcome: Any) -> None:
 
 
 def _reply(status: int) -> tuple[Mock, dict[str, Any]]:
-    return Mock(status_code=status), {}
+    return Mock(status_code=status, headers={}), {}
 
 
 class TestRetryLog:

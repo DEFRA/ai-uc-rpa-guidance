@@ -1,9 +1,8 @@
 # Set default values for build arguments
-ARG PARENT_VERSION=2.9.0-python3.14.8
 ARG PORT=8085
 ARG PORT_DEBUG=8086
 
-FROM defradigital/python-development:${PARENT_VERSION} AS development
+FROM defradigital/python-development:2.11.0-python3.14.11 AS development
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging-dev.json"
@@ -28,7 +27,7 @@ EXPOSE ${PORT} ${PORT_DEBUG}
 
 CMD [ "/home/nonroot/.venv/bin/ai-uc-rpa-guidance" ]
 
-FROM defradigital/python:${PARENT_VERSION} AS production
+FROM defradigital/python:2.11.0-python3.14.11 AS production
 
 ENV PATH="/home/nonroot/.venv/bin:${PATH}"
 ENV LOG_CONFIG="logging.json"
@@ -49,7 +48,7 @@ COPY --from=development /home/nonroot/uv.lock .
 COPY --from=development /home/nonroot/app ./app
 COPY --from=development /home/nonroot/data ./data
 
-COPY logging.json .
+COPY --chown=nonroot:nonroot logging.json .
 
 RUN --mount=type=cache,target=/home/nonroot/.cache/uv,uid=1000,gid=1000 \
     --mount=from=development,source=/home/nonroot/.local/bin/uv,target=/home/nonroot/.local/bin/uv \
